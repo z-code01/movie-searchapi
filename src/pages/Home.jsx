@@ -15,7 +15,9 @@ function Home() {
     const loadPopularMovies = async () => {
       setLoading(true);
       try {
-        const res = await axios.get(`${BASE_URL}?s=Avengers&apikey=${API_KEY}`);
+       const res = await axios.get(`${BASE_URL}?s=Avengers&apikey=${API_KEY}`);
+        // console.log(res.data.Search
+        // ); 
         if (res.data.Search) {
           setMovies(res.data.Search);
           setError(null);
@@ -32,7 +34,7 @@ function Home() {
 
     loadPopularMovies();
   }, []);
-
+console.log(movies);
   const handleSearch = async (e) => {
     e.preventDefault();
     if (!searchQuery.trim()) return;
@@ -83,6 +85,7 @@ function Home() {
           {movies.length > 0 ? (
             movies.map((movie) => (
               <div key={movie.imdbID} className="movie-card">
+                
                 <div className="movie-poster">
                   <img
                     src={movie.Poster}
